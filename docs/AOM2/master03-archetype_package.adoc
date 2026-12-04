@@ -24,13 +24,13 @@ image::{diagrams_uri}/archetype_hrid_structure.svg[id=archetype_hrid_structure, 
 
 For specialised archetypes, the `_parent_archetype_id_` is also required. This is a string `_reference_` to an archetype, and is normally the 'interface' form of the id, i.e. down to the major version only. In some circumstances, it is useful to include the minor and patch version numbers as well.
 
-An important aspect of identification relates to the rules governing when the HRID namespace changes or is retained, with respect to when 'moves' or 'forks' occur. Its value is always the same as one of the `_original_namespace_` and `_custodian_namespace_` properties inherited from `AUTHORED_RESOURCE._description_` (or both, in the case where they are the same). A full explanation of the identification system and rules is given in the openEHR {openehr_am_id}[Archetype Identification specification^].
+An important aspect of identification relates to the rules governing when the HRID namespace changes or is retained, with respect to when 'moves' or 'forks' occur. Its value is always the same as one of the `_original_namespace_` and `_custodian_namespace_` properties inherited from `AUTHORED_RESOURCE._description_` (or both, in the case where they are the same). A full explanation of the identification system and rules is given in the openEHR {openehr_base_artefact_identification}[Artefact Identification specification^].
 
 === Machine Identifiers
 
-Two machine identifiers are defined for archetypes. The `ARCHETYPE._uid_` attribute defines a machine identifier equivalent to the human readable `ARCHETYPE._archetype_id_._semantic_id_` , i.e. `ARCHETYPE_HRID` up to its major version, and changes whenever the latter does. It is defined as optional but to be practically useful would need to be mandatory for all archetypes within a custodian organisation where this identifier was in use. It could in principle be synthesised at any time for a custodian that decided to implement it.
+Two machine identifiers are defined for archetypes. The `AUTHORED_RESOURCE._uid_` attribute defines a machine identifier equivalent to the human readable `ARCHETYPE._archetype_id_._semantic_id_` , i.e. `ARCHETYPE_HRID` up to its major version, and changes whenever the latter does. It is defined as optional but to be practically useful would need to be mandatory for all archetypes within a custodian organisation where this identifier was in use. It could in principle be synthesised at any time for a custodian that decided to implement it.
 
-The `ARCHETYPE._build_uid_` attribute is also optional, and if used, is intended to provide a unique identifier that corresponds to any change in version of the artefact. At a minimum, this means generating a new UUID for each change to:
+The `AUTHORED_ARCHETYPE._build_uid_` attribute is optional, since only a controlled repository maintains it reliably; a controlled repository populates it for every archetype it holds. It is intended to provide a unique identifier that corresponds to any change in version of the artefact. At a minimum, this means generating a new UUID for each change to:
 
 * `ARCHETYPE._archetype_id_._release_version_`;
 * `ARCHETYPE._archetype_id_._build_count_`;
@@ -74,7 +74,7 @@ The optional `_resource_package_uri_` property enables the recording of a refere
 
 ==== Lifecycle_state
 
-The `_description_._lifecycle_state_` is an important property of an archetype, which is used to record its state in a defined lifecycle. The lifecycle state machine and versioning rules are explained fully in the openEHR {openehr_am_id}[Archetype Identification specification^]. Here we simply note that the value of the property is a coded term corresponding to one of the macro-state names on the diagram, i.e. 'unmanaged', 'in_development', and so on.
+The `_description_._lifecycle_state_` is an important property of an archetype, which is used to record its state in a defined lifecycle. The lifecycle state machine and versioning rules are explained fully in the openEHR {openehr_base_artefact_identification}[Artefact Identification specification^]. Here we simply note that the value of the property is a coded term corresponding to one of the macro-state names on the diagram, i.e. 'unmanaged', 'in_development', and so on.
 
 ==== Original_namespace and Original_publisher
 
@@ -147,9 +147,6 @@ The `_keywords_` property is a list of Strings designed to record search keyword
 ==== Resources
 
 The `_original_resource_uri_` property is used to record one or more references to resources in each particular language.
-
-[.tbd]
-*TBD*: This property does not appear to have ever been used, and it may not be useful, since 'resources' are not typically available for each language.
 
 == Structural Definition
 
