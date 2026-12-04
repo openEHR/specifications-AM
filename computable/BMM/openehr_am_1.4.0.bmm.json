@@ -303,7 +303,7 @@
                         }
                     },
                     "post_conditions": {
-                        "post-condition": "Result.is_equal (definition.node_id)"
+                        "post-condition": "ontology.has_language (a_lang) implies Result.is_equal (ontology.term_definition (a_lang, concept).items.item (\"text\"))"
                     },
                     "result": {
                         "_type": "P_BMM_SIMPLE_TYPE",
