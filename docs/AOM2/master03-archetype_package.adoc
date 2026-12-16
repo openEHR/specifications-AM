@@ -22,9 +22,46 @@ All archetype variants based on `ARCHETYPE` have a human-readable, structured id
 .Archetype HRID Structure
 image::{diagrams_uri}/archetype_hrid_structure.svg[id=archetype_hrid_structure, align="center",width="80%"]
 
-For specialised archetypes, the `_parent_archetype_id_` is also required. This is a string `_reference_` to an archetype, and is normally the 'interface' form of the id, i.e. down to the major version only. In some circumstances, it is useful to include the minor and patch version numbers as well.
+For specialised archetypes, the `_parent_archetype_id_` is also required. This is a string `_reference_` to an archetype rather than an identifier: it may state the version of the parent at any precision, and is resolved to an actual archetype as described in <<_archetype_references_and_version_resolution>>.
 
 An important aspect of identification relates to the rules governing when the HRID namespace changes or is retained, with respect to when 'moves' or 'forks' occur. Its value is always the same as one of the `_original_namespace_` and `_custodian_namespace_` properties inherited from `AUTHORED_RESOURCE._description_` (or both, in the case where they are the same). A full explanation of the identification system and rules is given in the openEHR {openehr_base_artefact_identification}[Artefact Identification specification^].
+
+=== Archetype References and Version Resolution
+
+Two kinds of archetype reference occur in source archetypes and templates:
+
+* the specialisation parent reference `ARCHETYPE._parent_archetype_id_` (the ADL `specialise` clause);
+* the external reference `C_ARCHETYPE_ROOT._archetype_ref_`, which names the archetype or template used to fill a slot or to redefine another external reference (the ADL `use_archetype` statement).
+
+Both are archetype references as defined in the openEHR {openehr_base_artefact_identification}#_referencing[Artefact Identification specification^]: they carry the namespace and `hrid_root` of the referenced archetype, and a version at any of the following precisions:
+
+[cols="2,3,4", options="header"]
+|===
+|Version in reference|Example|Resolves to
+
+|major only (interface reference)
+|`org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1`
+|the most recent release with major version 1, e.g. `v1.7.3`
+
+|major and minor
+|`org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5`
+|the most recent release with version 1.5, e.g. `v1.5.2`; never `v1.6.0` or later
+
+|major, minor and patch (physical reference)
+|`org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5.2`
+|exactly `v1.5.2`
+|===
+
+A reference therefore resolves to the most recent release that matches every version part it states. A pre-release version (e.g. `v1.6.0-rc.2`) is only matched by a reference stating that full identifier, including its modifier; whether a reduced-precision reference may also match a release candidate is defined in the Artefact Identification specification. A reference without a namespace denotes an archetype in the same namespace as the referencing archetype. Resolution is performed against the archetype library available to the tool (the local repository together with any repositories it includes), so the same reference may resolve to different releases in different environments, and at different times.
+
+The version precision of a reference is chosen by the author. A major-only reference is the normal form for published archetypes, since it allows a specialised archetype to follow minor and patch releases of its parent without itself being re-versioned; it is safe because a minor or patch release of the parent is backwards compatible with every earlier release of the same major version. A minor or full version is stated when the referencing artefact needs to be fixed to a particular release of its target, for example in a template whose content is controlled, or for testing.
+
+Whatever its precision in the source, a reference is always resolved to exactly one archetype when an artefact is compiled, flattened or used to generate an operational template, and the result of resolution is recorded wherever the artefact leaves the authoring environment. In particular:
+
+* in the flat form of a specialised archetype or template, `_parent_archetype_id_` holds the full identifier (three-part version, with any modifier) of the parent archetype that was actually matched when it was flattened;
+* in an `OPERATIONAL_TEMPLATE`, the `_parent_archetype_id_` of every archetype and template, and the `_archetype_ref_` of every `C_ARCHETYPE_ROOT`, holds the full identifier of the archetype that was actually matched, not the reference as authored.
+
+The differential (source) form of an archetype retains its references as authored.
 
 === Machine Identifiers
 
@@ -263,7 +300,7 @@ The following validity rules apply to instances of `ARCHETYPE` and subtypes othe
 The following rules apply to specialised archetypes, for which `ARCHETYPE._is_specialised_` returns `True`.
 
 [.rule]
-*VASID*: archetype specialisation parent identifier validity. The archetype identifier stated in the `specialise` clause must be the identifier of the immediate specialisation parent archetype.
+*VASID*: archetype specialisation parent identifier validity. The archetype reference stated in the `specialise` clause must be a valid archetype reference, with the version at any precision, that resolves, according to the rules in <<_archetype_references_and_version_resolution>>, to the immediate specialisation parent archetype.
 
 [.rule]
 *VALC*: archetype language conformance. The languages defined in a specialised archetype must be the same as or a subset of those defined in the flat parent.

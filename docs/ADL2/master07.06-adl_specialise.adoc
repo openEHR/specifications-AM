@@ -12,6 +12,8 @@ specialise
 
 Here the identifier of the new archetype is derived from that of the parent by adding a new section to its domain concept section. See the `ARCHETYPE_ID` definition in the identification package in the {openehr_base_types}#_archetype_id_class[openEHR BASE Base Types specification^].
 
+The parent is given as an archetype reference, which may state the parent's version at any precision: major version only (e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1`, or `openEHR-EHR-OBSERVATION.haematology.v1` above), major and minor version (e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5`), or the full version (e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5.2`). A reduced-precision reference resolves to the most recent release of the parent that matches the version parts given, so `v1` matches the latest `v1.x.y` and `v1.5` the latest `v1.5.y`; a full version matches only that release. A reference without a namespace denotes a parent in the same namespace as the specialised archetype. The major-version form is normal for published archetypes, since it lets a child follow minor and patch releases of its parent without being re-versioned. The resolution rules, and the recording of the matched parent in a flat archetype and an operational template, are defined in the {openehr_am_aom2}#_archetype_references_and_version_resolution[AOM2 specification^]; the same rules apply to the archetype references in `use_archetype` statements.
+
 Note that both the US and British English versions of the word "specialise" are valid in ADL.
 
 The following syntax validity rule applies in the specialisation section:

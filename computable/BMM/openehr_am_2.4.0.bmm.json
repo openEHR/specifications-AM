@@ -173,7 +173,7 @@
                 "parent_archetype_id": {
                     "_type": "P_BMM_SINGLE_PROPERTY",
                     "name": "parent_archetype_id",
-                    "documentation": "Archetype reference of the specialisation parent of this archetype, if applicable. May take the form of an archetype interface identifier, i.e. the identifier up to the major version only, or may be a full archetype identifier.",
+                    "documentation": "Archetype reference of the specialisation parent of this archetype, if applicable. May state the version of the parent at any precision: major version only (the archetype interface identifier), major and minor version, or the full version. A reduced-precision reference resolves to the most recent release matching the version parts given. In a flat archetype or an operational template, holds the full identifier of the parent archetype actually matched.",
                     "type": "String"
                 },
                 "archetype_id": {
@@ -1582,7 +1582,7 @@
                 "archetype_ref": {
                     "_type": "P_BMM_SINGLE_PROPERTY",
                     "name": "archetype_ref",
-                    "documentation": "Reference to archetype is being used to fill a slot or redefine an external reference. Typically an 'interface' archetype id, i.e. identifier with partial version information.",
+                    "documentation": "Reference to the archetype or template being used to fill a slot or redefine an external reference. May state the version at any precision, and is typically an 'interface' reference, i.e. identifier with major version only. A reduced-precision reference resolves to the most recent release matching the version parts given. In an operational template, holds the full identifier of the archetype actually matched.",
                     "is_mandatory": true,
                     "type": "String"
                 }
