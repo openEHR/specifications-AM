@@ -29,7 +29,7 @@ adl_operational_template: 'operational_template' '(' qualifiers? ')'
 
 == Archetype References
 
-All references to other archetypes (typically not including full version information) found in the source archetypes and templates are resolved to full archetype identifiers, and replaced by these identifiers in the OPT output (guaranteed to include full 3-part versions).
+All references to other archetypes (typically not including full version information) found in the source archetypes and templates, including specialisation parent references (`_parent_archetype_id_`) and the external references of `use_archetype` and slot-filler nodes (`C_ARCHETYPE_ROOT._archetype_ref_`), are resolved to full archetype identifiers according to the rules in the {openehr_am_aom2}#_archetype_references_and_version_resolution[AOM2 specification^], and replaced by these identifiers in the OPT output (guaranteed to include full 3-part versions). The OPT thus records the release of each archetype that was actually matched when it was generated.
 
 == Flattening
 
