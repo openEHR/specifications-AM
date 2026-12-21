@@ -1271,6 +1271,29 @@ terminology
 --------
 ====
 
+A value set may also be narrowed to a single value, by redefining the ac-code to one of the at-codes in the parent value set. No value set needs to be defined in the specialised archetype in this case. The following specialisation of the parent archetype above fixes the system to 'Gastro-intestinal system'.
+
+[tabs,sync-group-id=adl-example]
+====
+at-coded ADL2::
++
+[source, adl]
+--------
+definition
+    .../name[at9000]/defining_code ∈ {[at0009]}   -- Gastro-intestinal system
+--------
+
+id-coded ADL2::
++
+[source, adl]
+--------
+definition
+    .../name[id14]/defining_code ∈ {[at10]}   -- Gastro-intestinal system
+--------
+====
+
+If the parent constraint has `required` strength, an at-code that is not in the parent value set is not a valid redefinition.
+
 ==== Terminology External Subset Redefinition
 
 A terminology external subset constraint is used to set the value set of a coded term to be one defined externally in a terminology, specified in the `term_definitions` sub-section of the `terminology` section, as shown in the following example.

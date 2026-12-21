@@ -692,6 +692,16 @@ c_value_conforms_to (other: C_TERMINOLOGY_CODE): Boolean
                 Result := True
             end
             
+        -- if this is a single at-code redefining an ac-code constraint, it must be in the 
+        -- value set of the ac-code; as above, an empty value set means no constraint
+        elseif is_valid_value_code (constraint) and is_valid_value_set_code (other.constraint) then
+            other_vset := other.value_set_expanded
+            if not other_vset.is_empty then
+                Result := other_vset.has (constraint)
+            else
+                Result := True
+            end
+            
         -- otherwise it's at-codes, so we just check lexical conformance
         else
             Result := codes_conformant (constraint, other.constraint)
