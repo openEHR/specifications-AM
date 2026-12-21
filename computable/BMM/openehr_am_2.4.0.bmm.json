@@ -3,7 +3,7 @@
     "rm_publisher": "openehr",
     "schema_name": "am",
     "rm_release": "2.4.0",
-    "schema_revision": "2.4.0.2",
+    "schema_revision": "2.4.0.3",
     "schema_lifecycle_state": "stable",
     "schema_description": "openEHR Archetype Model",
     "schema_author": "Thomas Beale <thomas.beale@openehr.org>, code-generator",
@@ -2168,7 +2168,7 @@
                 },
                 "c_value_conforms_to": {
                     "name": "c_value_conforms_to",
-                    "documentation": "True if `_other.any_allowed_` or else every constraint in the `_constraint_` list exists in the `_other.constraint_`, and `_effective_constraint_status()_` is <= `_other.effective_constraint_status()_`.",
+                    "documentation": "True if `_other.any_allowed_`, or else if `_effective_constraint_status()_` is <= `_other.effective_constraint_status()_` and one of the following holds:\n\n* `_other_` is not a `required` constraint;\n* `_constraint_` and `_other.constraint_` are both ac-codes, `_constraint_` conforms to `_other.constraint_` as a code, and every member of its value set is in the value set of `_other.constraint_`;\n* `_constraint_` is a single at-code and `_other.constraint_` is an ac-code whose value set contains it;\n* `_constraint_` and `_other.constraint_` are both at-codes and `_constraint_` conforms to `_other.constraint_` as a code.\n\nIf `_other.constraint_` is an ac-code with no locally defined value set, any ac-code or at-code conforms.",
                     "parameters": {
                         "other": {
                             "_type": "P_BMM_SINGLE_FUNCTION_PARAMETER",
